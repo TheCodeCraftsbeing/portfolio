@@ -3,91 +3,236 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Arunprakash Manikandan - Portfolio</title>
+  <title>Arunprakash Manikandan - AI Consultant</title>
+  <meta name="description" content="Arunprakash Manikandan, AI Consultant at Getronics. Builds and runs retrieval-augmented AI systems and LLM workflows on Azure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <div id="page" class="page-fade">
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="profile">
-          <img src="assets/profile.jpg" alt="Arunprakash profile" class="profile-photo" />
-        </div>
-        <div class="title">
-          <h1>Arunprakash</h1>
-          <p class="subtitle">Software Engineer | AI &amp; Cloud Enthusiast | Full-Stack Developer</p>
-        </div>
-      </div>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <nav class="site-nav" aria-label="Main navigation">
-      <div class="container nav-inner">
-        <ul>
-          <li><a href="pages/about.html">About Me</a></li>
-          <li><a href="pages/work_experience.html">Work Experience</a></li>
-          <li><a href="pages/projects.html">Projects</a></li>
-          <li><a href="pages/blogs.html">Blogs</a></li>
-          <li><a href="pages/skills.html">Skills</a></li>
-          <li><a href="pages/certificates.html">Certificates</a></li>
-          <li><a href="pages/education.html">Education</a></li>
-          <li><a href="pages/contact.html">Contact</a></li>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#top">Arunprakash Manikandan</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#toolkit">Skills</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
+      </nav>
+      <a class="btn btn-small" href="assets/Arunprakash.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <div class="byline">
+          <img src="assets/profile.jpg" alt="Portrait of Arunprakash Manikandan" class="avatar" width="56" height="56" />
+          <p><span class="live" aria-hidden="true"></span>AI Consultant at Getronics<br><span class="muted">Bengaluru, India</span></p>
+        </div>
+        <h1>I build LLM and RAG systems on Azure, and keep them running in production</h1>
+        <p class="lede">Since 2021 I have shipped LLM workflows, RAG platforms and the data pipelines under them, then stayed on call for them. Most recently as a hypercare lead for a 24×7 RAG platform at Orion Innovation.</p>
+        <div class="actions">
+          <a class="btn" href="#experience">See my experience</a>
+          <a class="btn btn-quiet" href="mailto:arunprakashmanikandan@gmail.com">Email me</a>
+        </div>
       </div>
-    </nav>
 
-    <main class="container">
-      <section class="hero-card">
-        <h2>Welcome, I build things with AI &amp; Cloud</h2>
-        <p>
-          Hi, I'm Arunprakash. I design and build scalable full-stack systems, work with cloud-native tools, and experiment with AI-driven applications.
-        </p>
-        <p class="cta-row">
-          <a class="btn" href="pages/projects.html">See Projects</a>
-          <a class="btn btn-outline" href="pages/contact.html">Get in Touch</a>
-        </p>
-      </section>
+      <figure class="trace" aria-label="Example of a retrieval trace from a RAG system">
+        <div class="trace-head">
+          <span>retrieval trace</span>
+          <span class="mono">1.8 s</span>
+        </div>
 
-      <section class="quick-links">
-        <!--<article>
-          <h3>Featured</h3>
-          <p><a href="pages/blogs/blog7.html">Recent blog - When AI Run a City</a></p>
-        </article> -->
+        <div class="trace-step" style="--i:0">
+          <p class="step-label">Query</p>
+          <p class="query">Why did last night's document ingestion fail for the EU index?</p>
+        </div>
 
-        <article class="card clickable">
-			<a href="pages/skills.html">
-			<h3>Skills</h3>
-			<p>AI-driven full-stack development with strong expertise in Azure cloud, LLMs, CI/CD, and scalable system design.</p></a>
-		</article>
+        <div class="trace-step" style="--i:1">
+          <p class="step-label">Retrieved <span class="mono">3 of 1,240 chunks</span></p>
+          <ol class="sources">
+            <li><span class="src-n">1</span><span class="src-name">runbook/ingestion-eu.md</span><span class="bar"><i style="width:91%"></i></span><span class="mono">0.91</span></li>
+            <li><span class="src-n">2</span><span class="src-name">incidents/INC-2291.md</span><span class="bar"><i style="width:84%"></i></span><span class="mono">0.84</span></li>
+            <li><span class="src-n">3</span><span class="src-name">logs/adf-pipeline-0312.json</span><span class="bar"><i style="width:72%"></i></span><span class="mono">0.72</span></li>
+          </ol>
+        </div>
 
+        <div class="trace-step" style="--i:2">
+          <p class="step-label">Answer</p>
+          <p class="answer">The Data Factory run timed out after the search index hit its document quota <sup>2</sup>. The runbook fix is to purge stale chunks, then rerun from the last checkpoint <sup>1</sup>. The retry at 03:12 succeeded <sup>3</sup>.</p>
+        </div>
+        <figcaption>Illustration of the systems I work on: a query, the sources the model retrieved, and an answer that cites them</figcaption>
+      </figure>
+    </section>
 
-        <article class="card clickable">
-			<a href="pages/work_experience.html">
-			<h3>Experience</h3>
-			<p>Senior software engineer specializing in AI-driven systems, with deep experience building and operating Azure-based RAG platforms, LLM workflows, and cloud-native services, focused on scalability, reliability, and production excellence.</p></a>
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Experience</h2>
+        <p>Development and hypercare roles across AI, cloud and full-stack work, newest first</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="role is-current">
+          <p class="when mono">Jul 2026 – Present</p>
+          <div>
+            <h3>AI Consultant <span class="org">Getronics</span></h3>
+            <p class="where">Conversational Digital Insights, Bengaluru</p>
+          </div>
+        </li>
+        <li class="role">
+          <p class="when mono">Nov 2024 – Jul 2026</p>
+          <div>
+            <h3>Software Engineer <span class="org">Orion Innovation</span></h3>
+            <p>Hypercare developer leading a small team that kept a configuration-driven RAG platform on Azure stable. Built, maintained and tuned its AI services, resolved production issues and ran root-cause analysis in a 24×7 environment.</p>
+          </div>
+        </li>
+        <li class="role">
+          <p class="when mono">Jul 2022 – Nov 2024</p>
+          <div>
+            <h3>Software Engineer <span class="org">Elastacloud</span></h3>
+            <p>Delivered and supported AI-driven applications: resolved critical issues, built RAG solutions and set up CI/CD pipelines. Cut downtime by up to 35% and deployment time by 30%.</p>
+          </div>
+        </li>
+        <li class="role">
+          <p class="when mono">Jun 2021 – Jun 2022</p>
+          <div>
+            <h3>Junior Software Engineer <span class="org">Elastacloud</span></h3>
+            <p>Tuned database queries and cloud resource usage, raising efficiency by 20% and cutting response times by 30%. Shipped features ahead of schedule and contributed to 20% cloud cost savings.</p>
+          </div>
+        </li>
+        <li class="role">
+          <p class="when mono">Mar 2021 – Jun 2021</p>
+          <div>
+            <h3>Junior Software Engineer <span class="org">Sopra Steria</span></h3>
+            <p>Worked on process optimisation and workflow management with SAP tools, and supported and trained team members.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p>Building, operating and scaling AI and cloud-native systems</p>
+      </div>
+
+      <div class="projects">
+        <article class="project project-lead">
+          <p class="when mono">Nov 2025 <span class="tag">Hackathon winner</span></p>
+          <h3>Agentic AI system for smart incident management</h3>
+          <p>Agents that detect, analyse and resolve IT incidents with context-aware decisions. Less manual triage and shorter resolution times.</p>
         </article>
-		<article class="card clickable">
-  			<a class="card-link" href="assets/Arunprakash.pdf" target="_blank" rel="noopener noreferrer">
-    		<h3>Resume</h3>
-    		<p>View resume (PDF)</p>
-  			</a>
-		</article>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <p>© <strong>Arunprakash</strong></p>
+        <article class="project">
+          <p class="when mono">Jan 2024 – Present</p>
+          <h3>Automation AI</h3>
+          <p>Azure OpenAI solutions that replace manual business processes, shaped with stakeholders for accuracy, lower effort and cost savings.</p>
+        </article>
+        <article class="project">
+          <p class="when mono">Jul 2021 – Dec 2023</p>
+          <h3>Digital Security</h3>
+          <p>End-to-end ingestion and transformation with Azure Cognitive Search, Databricks, Data Factory and Functions. Faster search, steadier CI/CD and data pipelines.</p>
+        </article>
+        <article class="project">
+          <p class="when mono">Jul 2021 – Dec 2023</p>
+          <h3>Data Catalog</h3>
+          <p>Ingestion and API services with automated testing and identity-based access across Azure services, for secure and resilient data processing.</p>
+        </article>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <script>
-    // Add a class to trigger smooth fade-in after page load
-    window.addEventListener('DOMContentLoaded', function(){
-      requestAnimationFrame(function(){
-        document.getElementById('page').classList.add('is-loaded');
-      });
-    });
-  </script>
+    <section class="section wrap" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="section-head">
+        <h2 id="toolkit-title">Skills and certificates</h2>
+        <p>AI-driven full-stack development, Azure cloud, LLMs and CI/CD</p>
+      </div>
+
+      <div class="toolkit">
+        <div class="skill-group">
+          <h3>AI and data</h3>
+          <ul>
+            <li>LLM development</li>
+            <li>Retrieval-augmented generation</li>
+            <li>Azure AI Services and AI Foundry</li>
+            <li>Database design and management</li>
+            <li>System design for AI applications</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Cloud and DevOps</h3>
+          <ul>
+            <li>Azure PaaS services</li>
+            <li>App Service and AKS</li>
+            <li>CI/CD pipelines</li>
+            <li>Git and Azure Repos</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="inline-list">
+            <li>Python</li><li>C# / .NET</li><li>Java</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li>
+          </ul>
+        </div>
+        <div class="certs">
+          <h3>Certificates</h3>
+          <ul>
+            <li>Azure AI Engineer Associate</li>
+            <li>Azure Security Engineer Associate</li>
+            <li>Databricks Certified Data Engineer Associate</li>
+            <li>Azure AI Fundamentals</li>
+            <li>Prompt Engineering</li>
+            <li>GSDC: The AI Agent Builder Masterclass</li>
+            <li>GSDC: AI Implementation Series</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="education">
+        <h3>Education</h3>
+        <p><span>Bachelor of Engineering, Computer Science and Engineering</span><span class="muted">Sri Eshwar College of Engineering, Anna University</span><span class="mono muted">2016 – 2020</span></p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="writing" aria-labelledby="writing-title">
+      <div class="section-head">
+        <h2 id="writing-title">Writing</h2>
+        <p>Notes from work, technical learning and experiments</p>
+      </div>
+
+      <ul class="posts">
+        <li><a href="pages/blogs/blog8.html"><span class="post-title">Moltbook: the most interesting place on the internet right now</span><span class="post-sub">An AI ecosystem, not a model or a benchmark</span></a></li>
+        <li><a href="pages/blogs/blog7.html"><span class="post-title">When AI runs a city</span><span class="post-sub">What a simulated delivery economy reveals about AI behaviour</span></a></li>
+        <li><a href="pages/blogs/blog6.html"><span class="post-title">Unpacking RAG</span><span class="post-sub">AI's open-book exam</span></a></li>
+        <li><a href="pages/blogs/blog5.html"><span class="post-title">Research with NotebookLM</span><span class="post-sub">A note-taking companion that reads your sources</span></a></li>
+        <li><a href="pages/blogs/blog4.html"><span class="post-title">KeePass</span><span class="post-sub">Simple password management across devices</span></a></li>
+        <li><a href="pages/blogs/blog3.html"><span class="post-title">My journey with the Dell Precision T1700</span><span class="post-sub">Building a home server</span></a></li>
+        <li><a href="pages/blogs/blog2.html"><span class="post-title">Azure OpenAI</span><span class="post-sub">Part 1</span></a></li>
+        <li><a href="pages/blogs/blog1.html"><span class="post-title">Generative AI with large language models</span><span class="post-sub">Part 1</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p class="lede">Open to conversations about RAG, LLM platforms and running AI in production.</p>
+      <a class="email" href="mailto:arunprakashmanikandan@gmail.com">arunprakashmanikandan@gmail.com</a>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/arunprakashmanikandan" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/TheCodeCraftsbeing" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/Arunprakash.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Arunprakash Manikandan</p>
+    </div>
+  </footer>
 </body>
 </html>
